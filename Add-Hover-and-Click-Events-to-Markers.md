@@ -14,5 +14,6 @@ const HOVER_SUBSCRIBER = 'hover';
 GcPs.subscribe(HOVER_SUBSCRIBER, (msg, target) => {
   // `msg` is the value of the constant or 'hover'. Good for validation.
   // `target` is the marker DOM HTMLElement.
+  // ... do work...
 });
 ```
