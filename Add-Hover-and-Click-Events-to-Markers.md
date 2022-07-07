@@ -43,3 +43,38 @@ GcPs.subscribe('hover', (msg, target) => {
   tippyInstances.push(id);
 });
 ```
+
+Full Tippy implementation using the click subscriber
+
+
+```js
+const CLICK_SUBSCRIBER = 'click';
+// Track Tippy Instances. One per marker per event.
+const tippyClickInstances = [];
+
+GcPs.subscribe(CLICK_SUBSCRIBER, (msg, target) => {
+  const { dataset } = target;
+
+  // You can add data to the dataset object. See the example.
+  const htmlStr = `
+      <strong>${dataset.name}</strong><br />
+      ${dataset.address}<br />
+      ${dataset.city}, ${dataset.zip}<br /><br />
+      <strong>Phones:</strong> ${dataset.phones}<br />
+      <strong>URL:</strong> ${dataset.url}
+    `;
+
+  // Create instance
+  const tippyClickInstance = tippy(`#${target.id}`, {
+    content: htmlStr,
+    theme: 'light',
+    arrow: true,
+    trigger: 'click',
+    showOnCreate: true,
+    interactive: true,
+    allowHTML: true,
+  });
+
+  tippyClickInstances.push(tippyClickInstance);
+});
+```
