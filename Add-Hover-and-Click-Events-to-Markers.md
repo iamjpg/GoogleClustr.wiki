@@ -17,3 +17,29 @@ GcPs.subscribe(HOVER_SUBSCRIBER, (msg, target) => {
   // ... do work...
 });
 ```
+
+Full Tippy Implementation using the hover subscriber:
+
+
+```js
+// You don't want to create multiple instances.
+const tippyInstances = [];
+
+GcPs.subscribe('hover', (msg, target) => {
+  // All markers have a unique ID.
+  const { id } = target;
+  if (!tippyInstances.includes(id)) {
+    const { dataset } = target;
+    tippy(`#${id}`, {
+      content: `Hovering over ${dataset.name}`,
+      theme: 'light',
+      arrow: true,
+      showOnCreate: true,
+      allowHTML: true,
+    });
+  }
+  
+  // Push the instance id to avoid multiple hover instances.
+  tippyInstances.push(id);
+});
+```
